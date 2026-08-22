@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Matrícula</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #222;
+  }
+  header {
+    background: #1a2a52;
+    color: white;
+    padding: 20px 40px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+  header p {
+    margin: 4px 0 0;
+    color: #cdd6ea;
+    font-size: 13px;
+  }
+  main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  .card {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .card h2 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #1a2a52;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  form .full {
+    grid-column: 1 / -1;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #444;
+  }
+  input, select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  button {
+    grid-column: 1 / -1;
+    background: #1a2a52;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 5px;
+  }
+  button:hover {
+    background: #26386e;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  th {
+    background: #f0f2f7;
+    color: #333;
+  }
+  tr:hover {
+    background: #fafafa;
+  }
+  .empty {
+    color: #999;
+    font-style: italic;
+    padding: 15px 0;
+  }
+  .badge {
+    background: #e5eaf5;
+    color: #1a2a52;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sistema de Matrícula</h1>
+  <p>Registro de estudiantes por ciclo académico</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Nueva matrícula</h2>
+    <form id="formMatricula">
+      <div>
+        <label>Nombres</label>
+        <input type="text" id="nombres" required>
+      </div>
+      <div>
+        <label>Apellidos</label>
+        <input type="text" id="apellidos" required>
+      </div>
+      <div>
+        <label>Código de estudiante</label>
+        <input type="text" id="codigo" required>
+      </div>
+      <div>
+        <label>DNI</label>
+        <input type="text" id="dni" required>
+      </div>
+      <div>
+        <label>Carrera</label>
+        <select id="carrera">
+          <option>Ingeniería de Sistemas</option>
+          <option>Administración</option>
+          <option>Contabilidad</option>
+          <option>Derecho</option>
+          <option>Marketing</option>
+        </select>
+      </div>
+      <div>
+        <label>Ciclo</label>
+        <select id="ciclo">
+          <option>I</option><option>II</option><option>III</option>
+          <option>IV</option><option>V</option><option>VI</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Curso a matricular</label>
+        <input type="text" id="curso" required>
+      </div>
+      <button type="submit">Registrar matrícula</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Estudiantes matriculados <span class="badge" id="contador">0</span></h2>
+    <table id="tablaMatriculas">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre completo</th>
+          <th>Carrera</th>
+          <th>Ciclo</th>
+          <th>Curso</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoTabla"></tbody>
+    </table>
+    <p class="empty" id="mensajeVacio">Aún no hay estudiantes matriculados.</p>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('formMatricula');
+  const cuerpoTabla = document.getElementById('cuerpoTabla');
+  const mensajeVacio = document.getElementById('mensajeVacio');
+  const contador = document.getElementById('contador');
+  let total = 0;
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nombres = document.getElementById('nombres').value;
+    const apellidos = document.getElementById('apellidos').value;
+    const codigo = document.getElementById('codigo').value;
+    const carrera = document.getElementById('carrera').value;
+    const ciclo = document.getElementById('ciclo').value;
+    const curso = document.getElementById('curso').value;
+
+    const fila = document.createElement('tr');
+    fila.innerHTML = `
+      <td>${codigo}</td>
+      <td>${nombres} ${apellidos}</td>
+      <td>${carrera}</td>
+      <td>${ciclo}</td>
+      <td>${curso}</td>
+    `;
+    cuerpoTabla.appendChild(fila);
+
+    total++;
+    contador.textContent = total;
+    mensajeVacio.style.display = 'none';
+
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
