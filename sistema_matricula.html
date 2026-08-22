@@ -2,32 +2,42 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema de Matrícula</title>
 <style>
   * { box-sizing: border-box; }
   body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #eef1f7;
     margin: 0;
     padding: 0;
     color: #222;
   }
   header {
-    background: #1a2a52;
+    background: linear-gradient(135deg, #1a2a52 0%, #2e4a9e 100%);
     color: white;
-    padding: 20px 40px;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  header .icon {
+    font-size: 36px;
   }
   header h1 {
     margin: 0;
-    font-size: 24px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
   }
   header p {
-    margin: 4px 0 0;
-    color: #cdd6ea;
+    margin: 3px 0 0;
+    color: #b8c8f0;
     font-size: 13px;
   }
   main {
-    max-width: 800px;
+    max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
     display: flex;
@@ -36,110 +46,213 @@
   }
   .card {
     background: white;
-    padding: 25px 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 28px 32px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
   }
   .card h2 {
     margin-top: 0;
-    font-size: 18px;
+    font-size: 17px;
     color: #1a2a52;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 8px;
+    border-bottom: 2px solid #eef1f7;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   form {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
+    margin-top: 16px;
   }
   form .full {
     grid-column: 1 / -1;
   }
   label {
     display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 4px;
-    color: #444;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
   }
   input, select {
     width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 9px 12px;
+    border: 1.5px solid #dde2ee;
+    border-radius: 7px;
     font-size: 14px;
+    transition: border-color 0.2s;
+    background: #fafbfd;
   }
-  button {
+  input:focus, select:focus {
+    outline: none;
+    border-color: #2e4a9e;
+    background: white;
+  }
+  .btn-registrar {
     grid-column: 1 / -1;
-    background: #1a2a52;
+    background: linear-gradient(135deg, #1a2a52, #2e4a9e);
     color: white;
     border: none;
     padding: 12px;
-    border-radius: 5px;
+    border-radius: 7px;
     font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
     margin-top: 5px;
+    transition: opacity 0.2s, transform 0.1s;
   }
-  button:hover {
-    background: #26386e;
+  .btn-registrar:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
   }
+  .btn-registrar:active {
+    transform: translateY(0);
+  }
+
+  /* Search bar */
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .search-wrap input {
+    max-width: 320px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .btn-print {
+    margin-left: auto;
+    background: #f0f4ff;
+    color: #1a2a52;
+    border: 1.5px solid #c5d0ee;
+    padding: 7px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: #dce6ff; }
+
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 13.5px;
   }
   th, td {
-    padding: 10px;
+    padding: 10px 12px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #eef1f7;
   }
   th {
-    background: #f0f2f7;
-    color: #333;
+    background: #f4f6fb;
+    color: #444;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
   }
-  tr:hover {
-    background: #fafafa;
+  tr:hover td {
+    background: #f9fafd;
   }
   .empty {
-    color: #999;
+    color: #aaa;
     font-style: italic;
-    padding: 15px 0;
+    padding: 20px 0;
+    text-align: center;
   }
   .badge {
-    background: #e5eaf5;
+    background: #dce6ff;
     color: #1a2a52;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 10px;
     font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-eliminar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #cc3333;
+    font-size: 16px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    transition: background 0.15s;
+    line-height: 1;
+  }
+  .btn-eliminar:hover { background: #ffe5e5; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #1a7a42;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    form { grid-template-columns: 1fr; }
+    form .full, .btn-registrar { grid-column: 1; }
+    header { padding: 16px 20px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sistema de Matrícula</h1>
-  <p>Registro de estudiantes por ciclo académico</p>
+  <div class="icon">🎓</div>
+  <div>
+    <h1>Sistema de Matrícula</h1>
+    <p>Registro de estudiantes por ciclo académico</p>
+  </div>
 </header>
 
 <main>
   <div class="card">
-    <h2>Nueva matrícula</h2>
+    <h2>📝 Nueva matrícula</h2>
     <form id="formMatricula">
       <div>
         <label>Nombres</label>
-        <input type="text" id="nombres" required>
+        <input type="text" id="nombres" placeholder="Ej: Juan Carlos" required>
       </div>
       <div>
         <label>Apellidos</label>
-        <input type="text" id="apellidos" required>
+        <input type="text" id="apellidos" placeholder="Ej: García López" required>
       </div>
       <div>
         <label>Código de estudiante</label>
-        <input type="text" id="codigo" required>
+        <input type="text" id="codigo" placeholder="Ej: 2024-0001" required>
       </div>
       <div>
         <label>DNI</label>
-        <input type="text" id="dni" required>
+        <input type="text" id="dni" placeholder="8 dígitos" maxlength="8" required>
       </div>
       <div>
         <label>Carrera</label>
@@ -149,6 +262,8 @@
           <option>Contabilidad</option>
           <option>Derecho</option>
           <option>Marketing</option>
+          <option>Psicología</option>
+          <option>Arquitectura</option>
         </select>
       </div>
       <div>
@@ -156,26 +271,34 @@
         <select id="ciclo">
           <option>I</option><option>II</option><option>III</option>
           <option>IV</option><option>V</option><option>VI</option>
+          <option>VII</option><option>VIII</option><option>IX</option><option>X</option>
         </select>
       </div>
       <div class="full">
         <label>Curso a matricular</label>
-        <input type="text" id="curso" required>
+        <input type="text" id="curso" placeholder="Ej: Algoritmos y Estructuras de Datos" required>
       </div>
-      <button type="submit">Registrar matrícula</button>
+      <button type="submit" class="btn-registrar">+ Registrar matrícula</button>
     </form>
   </div>
 
   <div class="card">
-    <h2>Estudiantes matriculados <span class="badge" id="contador">0</span></h2>
+    <h2>📋 Estudiantes matriculados <span class="badge" id="contador">0</span></h2>
+    <div class="search-wrap">
+      <input type="text" id="buscador" placeholder="Buscar por nombre, código o carrera...">
+      <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+    </div>
     <table id="tablaMatriculas">
       <thead>
         <tr>
           <th>Código</th>
           <th>Nombre completo</th>
+          <th>DNI</th>
           <th>Carrera</th>
           <th>Ciclo</th>
           <th>Curso</th>
+          <th>Fecha</th>
+          <th></th>
         </tr>
       </thead>
       <tbody id="cuerpoTabla"></tbody>
@@ -184,38 +307,96 @@
   </div>
 </main>
 
+<footer>Sistema de Matrícula &copy; 2025</footer>
+
+<div id="toast">✔ Matrícula registrada correctamente</div>
+
 <script>
   const form = document.getElementById('formMatricula');
   const cuerpoTabla = document.getElementById('cuerpoTabla');
   const mensajeVacio = document.getElementById('mensajeVacio');
   const contador = document.getElementById('contador');
-  let total = 0;
+  const buscador = document.getElementById('buscador');
+  const toast = document.getElementById('toast');
+
+  let matriculas = JSON.parse(localStorage.getItem('matriculas') || '[]');
+
+  function renderTabla(lista) {
+    cuerpoTabla.innerHTML = '';
+    if (lista.length === 0) {
+      mensajeVacio.style.display = 'block';
+    } else {
+      mensajeVacio.style.display = 'none';
+      lista.forEach((m, idx) => {
+        const fila = document.createElement('tr');
+        fila.innerHTML = `
+          <td>${m.codigo}</td>
+          <td>${m.nombres} ${m.apellidos}</td>
+          <td>${m.dni}</td>
+          <td>${m.carrera}</td>
+          <td>${m.ciclo}</td>
+          <td>${m.curso}</td>
+          <td>${m.fecha}</td>
+          <td><button class="btn-eliminar" data-idx="${m._id}" title="Eliminar">✕</button></td>
+        `;
+        cuerpoTabla.appendChild(fila);
+      });
+    }
+    contador.textContent = matriculas.length;
+  }
+
+  function guardar() {
+    localStorage.setItem('matriculas', JSON.stringify(matriculas));
+  }
+
+  function mostrarToast() {
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  renderTabla(matriculas);
 
   form.addEventListener('submit', function(e) {
     e.preventDefault();
-
-    const nombres = document.getElementById('nombres').value;
-    const apellidos = document.getElementById('apellidos').value;
-    const codigo = document.getElementById('codigo').value;
-    const carrera = document.getElementById('carrera').value;
-    const ciclo = document.getElementById('ciclo').value;
-    const curso = document.getElementById('curso').value;
-
-    const fila = document.createElement('tr');
-    fila.innerHTML = `
-      <td>${codigo}</td>
-      <td>${nombres} ${apellidos}</td>
-      <td>${carrera}</td>
-      <td>${ciclo}</td>
-      <td>${curso}</td>
-    `;
-    cuerpoTabla.appendChild(fila);
-
-    total++;
-    contador.textContent = total;
-    mensajeVacio.style.display = 'none';
-
+    const nueva = {
+      _id: Date.now(),
+      nombres: document.getElementById('nombres').value.trim(),
+      apellidos: document.getElementById('apellidos').value.trim(),
+      codigo: document.getElementById('codigo').value.trim(),
+      dni: document.getElementById('dni').value.trim(),
+      carrera: document.getElementById('carrera').value,
+      ciclo: document.getElementById('ciclo').value,
+      curso: document.getElementById('curso').value.trim(),
+      fecha: new Date().toLocaleDateString('es-PE')
+    };
+    matriculas.push(nueva);
+    guardar();
+    renderTabla(matriculas);
+    mostrarToast();
     form.reset();
+  });
+
+  cuerpoTabla.addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn-eliminar')) {
+      const id = parseInt(e.target.dataset.idx);
+      if (confirm('¿Eliminar esta matrícula?')) {
+        matriculas = matriculas.filter(m => m._id !== id);
+        guardar();
+        renderTabla(matriculas);
+        buscador.value = '';
+      }
+    }
+  });
+
+  buscador.addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    const filtradas = matriculas.filter(m =>
+      `${m.nombres} ${m.apellidos}`.toLowerCase().includes(q) ||
+      m.codigo.toLowerCase().includes(q) ||
+      m.carrera.toLowerCase().includes(q) ||
+      m.curso.toLowerCase().includes(q)
+    );
+    renderTabla(filtradas);
   });
 </script>
 
